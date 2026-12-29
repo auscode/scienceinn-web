@@ -62,15 +62,15 @@ const Gallery = () => {
     };
 
     return (
-        <div className='bg-black text-white min-h-screen'>
+        <div className='bg-black text-white min-h-screen overflow-x-hidden'>
             <div className='text-4xl font-bold text-center p-10 sm:p-20 pb-5 sm:pb-10'>Gallery</div>
-            <form onSubmit={handleSearch} className='text-center mb-4'>
+            <form onSubmit={handleSearch} className='text-center mb-4 px-4'>
                 <input
                     type="text"
                     placeholder="Search for images"
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
-                    className='text-black p-2 rounded'
+                    className='text-black p-2 rounded max-w-full'
                 />
                 <button
                     type="submit"
@@ -83,22 +83,29 @@ const Gallery = () => {
                 <div className='font-bold text-3xl sm:text-6xl text-center lg:text-left p-4 lg:w-1/2'>
                     Location of the ISS is tracked Here
                 </div>
-                <div className='m-4 border-2 rounded-xl w-full lg:w-1/2'>
+                <div className='m-4 border-2 rounded-xl w-full lg:w-1/2 overflow-hidden'>
                     <ISSGlobe />
                 </div>
             </div>
-            <div className='gallery-data m-4'>
-                {error && <div className='text-red-500 text-center'>{`Error: ${error}`}</div>}
-                <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4'>
+            <div className='gallery-data px-4 pb-8'>
+                {error && <div className='text-red-500 text-center mb-4'>{`Error: ${error}`}</div>}
+                <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4'>
                     {images.map((image, index) => (
-                        <div key={index} className='grid gap-4 border-2 p-2 border-white rounded-lg'>
-                            <div className='h-48 w-full'>
-                                <img src={image.url} alt={image.title} className='object-contain w-full h-full rounded-lg' />
+                        <div
+                            key={index}
+                            className='flex flex-col gap-3 border-2 p-4 border-white rounded-lg min-w-0 overflow-hidden bg-zinc-950'
+                        >
+                            <div className='h-48 w-full overflow-hidden rounded-lg bg-black'>
+                                <img src={image.url} alt={image.title} className='object-cover w-full h-full' loading='lazy' />
                             </div>
-                            <div className='font-bold text-xl'>{image.title}</div>
-                            <div className='font-semibold text-gray-300'>{truncateDescription(image.description, 12)}</div>
-                            {image.location && <div className=''>Location: {image.location}</div>}
-                            <div className=''>{formatDate(image.date)}</div>
+                            <div className='font-bold text-lg leading-snug break-words'>{image.title}</div>
+                            <div className='font-medium text-sm text-gray-300 break-words [overflow-wrap:anywhere]'>
+                                {truncateDescription(image.description, 16)}
+                            </div>
+                            {image.location && (
+                                <div className='text-sm text-gray-400 break-words'>Location: {image.location}</div>
+                            )}
+                            <div className='text-xs text-gray-500 mt-auto pt-2'>{formatDate(image.date)}</div>
                         </div>
                     ))}
                 </div>

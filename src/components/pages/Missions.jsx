@@ -271,7 +271,7 @@ const Missions = () => {
                         {missions.map((mission) => (
                             <article
                                 key={mission.id}
-                                className='flex flex-col rounded-xl border border-gray-700 bg-zinc-950 overflow-hidden hover:border-white transition-all duration-300'
+                                className='min-w-0 flex flex-col rounded-xl border border-gray-700 bg-zinc-950 overflow-hidden hover:border-white transition-all duration-300'
                             >
                                 {mission.image && (
                                     <div className='h-44 w-full overflow-hidden bg-zinc-900'>
@@ -283,9 +283,9 @@ const Missions = () => {
                                         />
                                     </div>
                                 )}
-                                <div className='p-5 flex flex-col flex-1 gap-2'>
+                                <div className='p-5 flex flex-col flex-1 gap-2 min-w-0'>
                                     <div className='flex items-start justify-between gap-3'>
-                                        <h3 className='text-lg font-bold leading-snug'>
+                                        <h3 className='text-lg font-bold leading-snug break-words min-w-0'>
                                             {mission.name}
                                         </h3>
                                         <span
