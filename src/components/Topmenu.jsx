@@ -1,75 +1,111 @@
-import { useState } from "react";
-import { Link } from "react-router-dom";
+import { useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { HashLink } from 'react-router-hash-link';
-import logo from "../assets/S.png";
+import logo from '../assets/S.png';
 
+const NAV_ITEMS = [
+    { label: 'Home', to: '/', type: 'link' },
+    { label: 'About', to: '/#about', type: 'hash' },
+    { label: 'Blog', to: '/blog', type: 'link' },
+    { label: 'Gallery', to: '/gallery', type: 'link' },
+    { label: 'Missions', to: '/missions', type: 'link' },
+    { label: 'Contact', to: '/#contact', type: 'hash' },
+];
 
 export default function Topmenu() {
     const [isNavOpen, setIsNavOpen] = useState(false);
+    const { pathname, hash } = useLocation();
 
-    const toggleMenu = () => {
-        setIsNavOpen(!isNavOpen);
-    }
+    const toggleMenu = () => setIsNavOpen((open) => !open);
+    const closeMenu = () => setIsNavOpen(false);
 
-    const closeMenu = () => {
-        setIsNavOpen(false);
-    }
+    const isActive = (item) => {
+        if (item.type === 'hash') {
+            const targetHash = item.to.slice(1);
+            return pathname === '/' && hash === targetHash;
+        }
+        if (item.to === '/') {
+            return pathname === '/' && hash !== '#about' && hash !== '#contact';
+        }
+        return pathname === item.to;
+    };
+
+    const linkClass = (item) =>
+        `text-sm md:text-base font-medium transition ${
+            isActive(item) ? 'text-white' : 'text-gray-400 hover:text-white'
+        }`;
 
     return (
-        <>
-            <header className="relative flex flex-row items-center justify-between bg-black p-4 shadow-lg w-full">
-                {/* logo div */}
-                <div className="h-14 w-14 rounded-full ">
-                    <img src={logo} alt="logo-scienceinn-img" className="rounded-full" />
-                </div>
-                <div className="flex flex-row items-center justify-center gap-5">
-                    {/* search bar  */}
-                    {/* <div className="flex flex-row items-center justify-center">
-                        < div className="rounded-s-3xl hidden sm:block border-2 border-white p-2">
-                            <input
-                                type="search"
-                                id="mySearch"
-                                name="q"
-                                placeholder="Search the site…"
-                                aria-label="Search through site content"
-                                className="outline-none pl-2 rounded-s-3xl bg-black text-white"
-                            />
-                        </div>
-                        <div className="bg-gray-800 border-2 border-white p-2 rounded-full sm:rounded-l-3xl">
-                            <img width="24" height="24" src="https://img.icons8.com/ios/50/FFFFFF/search--v1.png" alt="search--v1" />
-                        </div>
-                    </div> */}
-                    {/* nav menu div */}
-                    <nav className="hidden lg:flex flex-row gap-6 text-lg text-white font-medium">
-                        <Link to="/">Home</Link>
-                        <HashLink smooth to="/#about">About</HashLink>
-                        <Link to="/blog">Blog</Link>
-                        <Link to="/gallery">Gallery</Link>
-                        <Link to="/missions">Missions</Link>
-                        {/* <Link to="/podcasts">Podcasts</Link> */}
-                        <HashLink smooth to="/#contact">Contact</HashLink>
-                    </nav>
-                    <div className="lg:hidden">
-                        <button onClick={toggleMenu}>
-                            <img width="24" height="24" src="https://img.icons8.com/ios-filled/50/FFFFFF/menu.png" alt="menu" />
-                        </button>
+        <header className='sticky top-0 z-40 bg-black border-b border-gray-800/80 w-full'>
+            <div className='max-w-7xl mx-auto flex items-center justify-between px-4 sm:px-6 py-3'>
+                <Link to='/' onClick={closeMenu} className='flex items-center gap-3'>
+                    <div className='h-10 w-10'>
+                        <img src={logo} alt='ScienceInn logo' className='h-full w-full object-contain' />
                     </div>
-                </div>
-            </header>
+                    <span className='text-white font-bold text-lg tracking-tight hidden sm:inline'>
+                        ScienceInn
+                    </span>
+                </Link>
+
+                <nav className='hidden lg:flex items-center gap-7'>
+                    {NAV_ITEMS.map((item) =>
+                        item.type === 'hash' ? (
+                            <HashLink key={item.label} smooth to={item.to} className={linkClass(item)}>
+                                {item.label}
+                            </HashLink>
+                        ) : (
+                            <Link key={item.label} to={item.to} className={linkClass(item)}>
+                                {item.label}
+                            </Link>
+                        )
+                    )}
+                </nav>
+
+                <button
+                    type='button'
+                    onClick={toggleMenu}
+                    className='lg:hidden p-2 rounded-lg border border-gray-800 text-white hover:border-gray-600 transition'
+                    aria-label={isNavOpen ? 'Close navigation menu' : 'Open navigation menu'}
+                >
+                    <img
+                        width='22'
+                        height='22'
+                        src={
+                            isNavOpen
+                                ? 'https://img.icons8.com/ios-filled/50/FFFFFF/delete-sign.png'
+                                : 'https://img.icons8.com/ios-filled/50/FFFFFF/menu.png'
+                        }
+                        alt={isNavOpen ? 'Close' : 'Menu'}
+                    />
+                </button>
+            </div>
+
             {isNavOpen && (
-                <nav className="lg:hidden z-10 absolute right-0 bg-black w-[40%] opacity-90 flex flex-col items-end justify-center px-4 py-8 gap-3 text-sm text-white font-medium">
-                    <button onClick={toggleMenu} className="self-end mb-4">
-                        <img width="24" height="24" src="https://img.icons8.com/ios-filled/50/FFFFFF/close-window.png" alt="close" />
-                    </button>
-                    <Link to="/" onClick={closeMenu}>Home</Link>
-                    <HashLink smooth to="/#about" onClick={closeMenu}>About</HashLink>
-                    <Link to="/blog" onClick={closeMenu}>Blog</Link>
-                    <Link to="/gallery" onClick={closeMenu}>Gallery</Link>
-                    <Link to="/missions" onClick={closeMenu}>Missions</Link>
-                    {/* <Link to="/podcasts" onClick={closeMenu}>Podcasts</Link> */}
-                    <HashLink smooth to="/#contact" onClick={closeMenu}>Contact</HashLink>
+                <nav className='lg:hidden border-t border-gray-800 bg-black px-6 py-5 flex flex-col gap-4'>
+                    {NAV_ITEMS.map((item) =>
+                        item.type === 'hash' ? (
+                            <HashLink
+                                key={item.label}
+                                smooth
+                                to={item.to}
+                                onClick={closeMenu}
+                                className={linkClass(item)}
+                            >
+                                {item.label}
+                            </HashLink>
+                        ) : (
+                            <Link
+                                key={item.label}
+                                to={item.to}
+                                onClick={closeMenu}
+                                className={linkClass(item)}
+                            >
+                                {item.label}
+                            </Link>
+                        )
+                    )}
                 </nav>
             )}
-        </>
+        </header>
     );
 }
