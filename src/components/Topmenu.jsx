@@ -9,7 +9,10 @@ export default function Topmenu() {
 
     const toggleMenu = () => {
         setIsNavOpen(!isNavOpen);
-        console.log("toggleMenu");
+    }
+
+    const closeMenu = () => {
+        setIsNavOpen(false);
     }
 
     return (
@@ -37,7 +40,7 @@ export default function Topmenu() {
                         </div>
                     </div> */}
                     {/* nav menu div */}
-                    <nav className={`hidden lg:flex flex flex-row gap-6 text-lg text-white font-medium`}>
+                    <nav className="hidden lg:flex flex-row gap-6 text-lg text-white font-medium">
                         <Link to="/">Home</Link>
                         <HashLink smooth to="/#about">About</HashLink>
                         <Link to="/blog">Blog</Link>
@@ -54,17 +57,17 @@ export default function Topmenu() {
                 </div>
             </header>
             {isNavOpen && (
-                <nav className="lg:hidden z-10 absolute right-0 bg-black w-[30%] opacity-[90%] flex flex-col items-right justify-center px-4 py-8 gap text-sm text-white font-medium">
+                <nav className="lg:hidden z-10 absolute right-0 bg-black w-[40%] opacity-90 flex flex-col items-end justify-center px-4 py-8 gap-3 text-sm text-white font-medium">
                     <button onClick={toggleMenu} className="self-end mb-4">
                         <img width="24" height="24" src="https://img.icons8.com/ios-filled/50/FFFFFF/close-window.png" alt="close" />
                     </button>
-                    <Link to="/">Home</Link>
-                    <HashLink smooth to="/#about">About</HashLink>
-                    <Link to="/blog">Blog</Link>
-                    <Link to="/gallery">Gallery</Link>
-                    <Link to="/missions">Missions</Link>
-                    {/* <Link to="/podcasts">Podcasts</Link> */}
-                    <HashLink smooth to="/#contact">Contact</HashLink>
+                    <Link to="/" onClick={closeMenu}>Home</Link>
+                    <HashLink smooth to="/#about" onClick={closeMenu}>About</HashLink>
+                    <Link to="/blog" onClick={closeMenu}>Blog</Link>
+                    <Link to="/gallery" onClick={closeMenu}>Gallery</Link>
+                    <Link to="/missions" onClick={closeMenu}>Missions</Link>
+                    {/* <Link to="/podcasts" onClick={closeMenu}>Podcasts</Link> */}
+                    <HashLink smooth to="/#contact" onClick={closeMenu}>Contact</HashLink>
                 </nav>
             )}
         </>

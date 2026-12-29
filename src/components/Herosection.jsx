@@ -4,7 +4,7 @@ export default function Herosection() {
     return (
         <div>
             <div className='relative h-[200px] md:h-[600px] lg:h-[800px]'>
-                <img src={heroImg} alt='blackhole-image-from-behence' className='w-full h-full object-cover' />
+                <img src={heroImg} alt='ScienceInn black hole hero' className='w-full h-full object-cover' />
                 <div className='absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-center'>
                     <div className='text-4xl md:text-6xl lg:text-8xl text-white font-bold font-sans'>
                         ScienceInn

@@ -1,8 +1,15 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import emailjs from 'emailjs-com';
 
 export default function Contact() {
     const [buttonState, setButtonState] = useState('default');
+    const timeoutRef = useRef(null);
+
+    useEffect(() => {
+        return () => {
+            if (timeoutRef.current) clearTimeout(timeoutRef.current);
+        };
+    }, []);
 
     const handleSubmit = async (event) => {
         event.preventDefault();
@@ -27,11 +34,12 @@ export default function Contact() {
             form.reset();
         } catch (error) {
             console.error('Failed to send message:', error);
-            setButtonState('default');
+            setButtonState('error');
         } finally {
-            setTimeout(() => {
+            if (timeoutRef.current) clearTimeout(timeoutRef.current);
+            timeoutRef.current = setTimeout(() => {
                 setButtonState('default');
-            }, 2000);
+            }, 3000);
         }
     };
 
@@ -44,27 +52,28 @@ export default function Contact() {
                         type="text"
                         name="name"
                         placeholder="Your Name"
-                        className="p-3 border border-gray-300 rounded bg-black focus:outline-none focus:border-white-500"
+                        className="p-3 border border-gray-300 rounded bg-black focus:outline-none focus:border-white"
                         required
                     />
                     <input
                         type="email"
                         name="email"
                         placeholder="Your Email"
-                        className="p-3 border border-gray-300 rounded bg-black focus:outline-none focus:border-white-500"
+                        className="p-3 border border-gray-300 rounded bg-black focus:outline-none focus:border-white"
                         required
                     />
                     <textarea
                         name="message"
                         placeholder="Your Message"
-                        className="p-3 border border-gray-300 rounded bg-black focus:outline-none focus:border-white-500 h-32"
+                        className="p-3 border border-gray-300 rounded bg-black focus:outline-none focus:border-white h-32"
                         required
                     ></textarea>
                     <button
                         type="submit"
-                        className={`p-3 rounded hover:bg-white transition duration-300 flex justify-center items-center ${
-                            buttonState === 'loading' ? 'bg-gray-500 text-black' : 
-                            buttonState === 'success' ? 'bg-gray-500 text-green-500' : 'bg-gray-500 text-black'
+                        disabled={buttonState === 'loading'}
+                        className={`p-3 rounded hover:bg-white transition duration-300 flex justify-center items-center disabled:opacity-70 disabled:cursor-not-allowed ${
+                            buttonState === 'success' ? 'bg-gray-500 text-green-400' :
+                            buttonState === 'error' ? 'bg-gray-500 text-red-400' : 'bg-gray-500 text-black'
                         }`}
                     >
                         {buttonState === 'loading' && (
@@ -86,6 +95,7 @@ export default function Contact() {
                         )}
                         {buttonState === 'default' && 'Send Message'}
                         {buttonState === 'success' && 'Sent Successfully'}
+                        {buttonState === 'error' && 'Failed to Send — Try Again'}
                     </button>
                 </form>
             </div>

@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import Globe from 'react-globe.gl';
 
 const ISSGlobe = () => {
@@ -6,20 +6,32 @@ const ISSGlobe = () => {
   const globeEl = useRef();
 
   useEffect(() => {
+    const controller = new AbortController();
+
     const fetchISSData = async () => {
       try {
-        const response = await fetch('https://api.wheretheiss.at/v1/satellites/25544');
+        const response = await fetch('https://api.wheretheiss.at/v1/satellites/25544', {
+          signal: controller.signal,
+        });
+        if (!response.ok) return;
         const data = await response.json();
-        setCurrentPosition({ latitude: data.latitude, longitude: data.longitude });
+        if (typeof data.latitude === 'number' && typeof data.longitude === 'number') {
+          setCurrentPosition({ latitude: data.latitude, longitude: data.longitude });
+        }
       } catch (error) {
-        console.error('Error fetching ISS data:', error);
+        if (error.name !== 'AbortError') {
+          console.error('Error fetching ISS data:', error);
+        }
       }
     };
 
     fetchISSData();
     const intervalId = setInterval(fetchISSData, 5000);
 
-    return () => clearInterval(intervalId);
+    return () => {
+      controller.abort();
+      clearInterval(intervalId);
+    };
   }, []);
 
   const zoomToISS = () => {
@@ -37,6 +49,8 @@ const ISSGlobe = () => {
         bumpImageUrl="//unpkg.com/three-globe/example/img/earth-topology.png"
         backgroundImageUrl="//unpkg.com/three-globe/example/img/night-sky.png"
         pointsData={[currentPosition]}
+        pointLat={(d) => d.latitude}
+        pointLng={(d) => d.longitude}
         pointAltitude={0.1}
         pointColor={() => '#ff0000'}
         pointRadius={0.55}

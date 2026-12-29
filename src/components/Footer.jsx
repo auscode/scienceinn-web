@@ -7,7 +7,7 @@ export default function Footer() {
                 </div>
                 <div className="flex space-x-6">
                     <a
-                        href="https://www.youtube.com/your-channel"
+                        href="https://www.youtube.com/scienceinn"
                         className="text-gray-400 hover:text-gray-200"
                         target="_blank"
                         rel="noopener noreferrer"
@@ -15,7 +15,7 @@ export default function Footer() {
                         YouTube
                     </a>
                     <a
-                        href="https://www.instagram.com/your-profile"
+                        href="https://www.instagram.com/scienceinn/"
                         className="text-gray-400 hover:text-gray-200"
                         target="_blank"
                         rel="noopener noreferrer"

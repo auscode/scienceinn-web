@@ -1,6 +1,8 @@
-import React, { Suspense } from 'react';
+import { Suspense } from 'react';
 import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
 import { Analytics } from "@vercel/analytics/react"
+import Topmenu from './components/Topmenu';
+import Footer from './components/Footer';
 import Homepage from './components/Homepage';
 import Blog from './components/pages/Blog';
 import Gallery from './components/pages/Gallery';
@@ -8,10 +10,6 @@ import Missions from './components/pages/Missions';
 import Podcasts from './components/pages/Podcasts';
 import Admin from './components/pages/Admin';
 import './App.css';
-
-
-const Topmenu = React.lazy(() => import('./components/Topmenu'));
-const Footer = React.lazy(() => import('./components/Footer'));
 
 function App() {
   return (<>

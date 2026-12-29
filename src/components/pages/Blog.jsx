@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 
 
 export default function Blog() {
@@ -10,6 +10,7 @@ export default function Blog() {
 
     // https://thespacedevs.com/snapi
     const fetchData = async (url = 'https://api.spaceflightnewsapi.net/v4/blogs/', page = 1) => {
+        setError(null);
         try {
             const response = await fetch(url, {
                 method: 'GET',
@@ -27,7 +28,6 @@ export default function Blog() {
             setNext(data.next);
             setPrevious(data.previous);
             setCurrentPage(page);
-            console.log(data);
         } catch (err) {
             console.error(err);
             setError(err.message);
@@ -76,7 +76,7 @@ export default function Blog() {
                                             <div className='font-semibold text-gray-300 mb-4'>{blog.summary}</div>
                                             <div className='text-gray-400 mb-4'>{formatDate(blog.updated_at)} </div>
                                             <div className='text-gray-400 mb-4'>Site: {blog.news_site} </div>
-                                            <div><a href={blog.url} className='text-blue-400' target='_blank'>Read more...</a></div>
+                                            <div><a href={blog.url} className='text-blue-400' target='_blank' rel='noopener noreferrer'>Read more...</a></div>
                                         </div>
                                     </div>
                                 ))}

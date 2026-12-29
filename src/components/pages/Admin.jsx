@@ -1,10 +1,8 @@
-import React from 'react';
-
-export default function Blog() {
+export default function Admin() {
     return (
         <div>
             <h1>Admin Panel</h1>
-            {/* Your Podcasts content */}
+            {/* Your Admin content */}
         </div>
     );
 }
